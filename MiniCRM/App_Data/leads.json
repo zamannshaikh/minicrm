@@ -1,0 +1,20 @@
+[
+  {
+    "Id": 1,
+    "Name": "zaman shaikh",
+    "Mobile": "9876543211",
+    "Email": "test@gmail.com",
+    "Source": "Website",
+    "Status": "New",
+    "CreatedAt": "2026-04-21T18:25:24.529436Z"
+  },
+  {
+    "Id": 2,
+    "Name": "anam",
+    "Mobile": "123456788",
+    "Email": "anam@gmail.com",
+    "Source": "Referral",
+    "Status": "Qualified",
+    "CreatedAt": "2026-04-21T18:26:31.698251Z"
+  }
+]

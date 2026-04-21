@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — MiniCRM</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <style>
+        :root{--sw:230px;--sbg:#1a1f2e;--st:#a8b2c8;--sa:#4f8ef7}
+        body{background:#f4f6fb;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+        .sidebar{width:var(--sw);min-height:100vh;background:var(--sbg);position:fixed;top:0;left:0;display:flex;flex-direction:column;z-index:100}
+        .sb-brand{padding:1.5rem 1.25rem 1rem;border-bottom:1px solid rgba(255,255,255,.07)}
+        .b-icon{width:38px;height:38px;background:var(--sa);border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;margin-right:.6rem}
+        .b-text{color:#fff;font-weight:700;font-size:1.1rem}
+        .b-sub{color:var(--st);font-size:.7rem;display:block;margin-left:47px;margin-top:-3px}
+        .sb-nav{padding:1rem 0;flex:1}
+        .nav-lbl{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(168,178,200,.4);padding:.75rem 1.25rem .25rem}
+        .sb-nav .nav-link{display:flex;align-items:center;color:var(--st);padding:.6rem 1.25rem;font-size:.875rem;transition:all .15s;border-left:3px solid transparent;text-decoration:none}
+        .sb-nav .nav-link i{width:20px;font-size:1rem;margin-right:.6rem;opacity:.7}
+        .sb-nav .nav-link:hover{background:rgba(255,255,255,.05);color:#fff}
+        .sb-nav .nav-link.active{background:rgba(79,142,247,.12);color:var(--sa);border-left-color:var(--sa)}
+        .sb-nav .nav-link.active i{opacity:1}
+        .sb-foot{padding:1rem 1.25rem;border-top:1px solid rgba(255,255,255,.07);color:var(--st);font-size:.75rem}
+        .main-wrap{margin-left:var(--sw);min-height:100vh;display:flex;flex-direction:column}
+        .topbar{background:#fff;border-bottom:1px solid #e5e9f2;padding:.75rem 1.75rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+        .content{padding:1.75rem;flex:1}
+        .card{border:1px solid #e5e9f2;border-radius:12px}
+        .table th{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;border-bottom:1px solid #e5e9f2!important}
+        .table-hover tbody tr:hover{background:#f8faff}
+        .btn-primary{background:var(--sa);border-color:var(--sa)}
+        .btn-primary:hover{background:#3a7be0;border-color:#3a7be0}
+        .form-control:focus,.form-select:focus{border-color:var(--sa);box-shadow:0 0 0 3px rgba(79,142,247,.15)}
+    </style>
+</head>
+<body>
+<nav class="sidebar">
+    <div class="sb-brand">
+        <span class="b-icon"><i class="bi bi-diagram-3"></i></span><span class="b-text">MiniCRM</span>
+        <span class="b-sub">Lead Management</span>
+    </div>
+    <div class="sb-nav">
+        <div class="nav-lbl">Main</div>
+        <a asp-controller="Leads" asp-action="Index"
+           class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString()=="Index"?"active":"")">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+        <a asp-controller="Leads" asp-action="Create"
+           class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString()=="Create"?"active":"")">
+            <i class="bi bi-person-plus"></i> Add Lead
+        </a>
+        <div class="nav-lbl mt-2">Tools</div>
+        <a asp-controller="Leads" asp-action="ExportCsv" class="nav-link">
+            <i class="bi bi-file-earmark-spreadsheet"></i> Export CSV
+        </a>
+    </div>
+    <div class="sb-foot"><i class="bi bi-circle-fill text-success me-1" style="font-size:.5rem"></i>System online</div>
+</nav>
+<div class="main-wrap">
+    <header class="topbar">
+        <p class="mb-0 fw-semibold" style="color:#6b7280;font-size:.9rem">
+            MiniCRM &rsaquo; <span style="color:#1a1f2e">@ViewData["Title"]</span>
+        </p>
+        <span class="text-muted small"><i class="bi bi-calendar3 me-1"></i>@DateTime.Now.ToString("dd MMM yyyy")</span>
+    </header>
+    <main class="content">@RenderBody()</main>
+    <footer class="text-center text-muted py-3" style="font-size:.75rem;border-top:1px solid #e5e9f2">
+        MiniCRM &copy; @DateTime.Now.Year &mdash; ASP.NET Core 8 MVC
+    </footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

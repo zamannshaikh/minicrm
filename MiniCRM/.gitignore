@@ -1,0 +1,11 @@
+# Custom Deployment Files
+publish/
+MiniCRM_Deploy.zip
+*.zip
+
+# Mac OS Files
+.DS_Store
+
+# (If you created the file manually, make sure these .NET defaults are also in there)
+bin/
+obj/
